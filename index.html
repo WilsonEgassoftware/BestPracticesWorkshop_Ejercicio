@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Buenas Prácticas - Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-gray-100 h-screen flex flex-col font-sans">
+
+    <header class="bg-indigo-600 text-white px-6 py-4 shadow-md flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <i class="ph ph-chats-teardrop text-3xl"></i>
+            <div>
+                <h1 class="text-xl font-bold">Workspace Chat</h1>
+                <p class="text-xs text-indigo-200">Ejercicio de Buenas Prácticas</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 bg-indigo-700 px-3 py-1.5 rounded-full text-sm">
+            <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+            <span id="user-status">Usuario: Wilson Egas</span>
+        </div>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden">
+        
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col hidden md:flex">
+            <div class="p-4 border-b border-gray-100">
+                <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Canales de Chat</h2>
+            </div>
+            <nav class="flex-1 p-2 space-y-1 overflow-y-auto">
+                <button class="w-full flex items-center gap-3 px-3 py-2 bg-indigo-50 text-indigo-700 font-medium rounded-lg text-sm transition">
+                    <i class="ph ph-hash text-lg"></i>
+                    <span>general</span>
+                </button>
+                <button class="w-full flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg text-sm transition">
+                    <i class="ph ph-hash text-lg"></i>
+                    <span>desarrollo-net</span>
+                </button>
+                <button class="w-full flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg text-sm transition">
+                    <i class="ph ph-hash text-lg"></i>
+                    <span>buenas-practicas</span>
+                </button>
+            </nav>
+        </aside>
+
+        <section class="flex-1 flex flex-col bg-slate-50">
+            
+            <div class="px-6 py-3 bg-white border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-gray-800 text-lg"># general</span>
+                    <span class="text-xs text-gray-400">| Sala pública del taller</span>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="flex-1 p-6 overflow-y-auto space-y-4">
+                
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
+                        AI
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-semibold text-sm text-gray-900">Asistente Virtual</span>
+                            <span class="text-[10px] text-gray-400">10:00 AM</span>
+                        </div>
+                        <div class="mt-1 bg-white p-3 rounded-lg rounded-tl-none shadow-sm border border-gray-100 max-w-xl text-sm text-gray-700">
+                            ¡Bienvenido al sistema de chat! Envía un mensaje abajo para interactuar. Tu código procesará estos datos siguiendo las reglas de arquitectura del taller.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-4 bg-white border-t border-gray-200">
+                <form id="chat-form" class="flex gap-3 max-w-5xl mx-auto">
+                    <input 
+                        type="text" 
+                        id="message-input" 
+                        placeholder="Escribe tu mensaje aquí..." 
+                        class="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        required
+                        autocomplete="off"
+                    >
+                    <button 
+                        type="submit" 
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 font-medium text-sm transition shadow-sm"
+                    >
+                        <span>Enviar</span>
+                        <i class="ph ph-paper-plane-right font-bold"></i>
+                    </button>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatForm = document.getElementById('chat-form');
+            const messageInput = document.getElementById('message-input');
+            const chatMessages = document.getElementById('chat-messages');
+
+            // Función para renderizar un nuevo mensaje en pantalla
+            const appendMessage = (sender, text, isSelf = false) => {
+                const messageWrapper = document.createElement('div');
+                messageWrapper.className = `flex items-start gap-3 ${isSelf ? 'justify-end' : ''}`;
+
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                // Avatar e iniciales
+                const initials = sender.split(' ').map(n => n[0]).join('').toUpperCase();
+                const avatarBg = isSelf ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700';
+                const bubbleStyle = isSelf 
+                    ? 'bg-indigo-600 text-white rounded-tr-none' 
+                    : 'bg-white text-gray-700 rounded-tl-none border border-gray-100 shadow-sm';
+
+                const avatarHtml = `
+                    <div class="w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center font-bold text-sm ${isSelf ? 'order-2' : ''}">
+                        ${initials}
+                    </div>
+                `;
+
+                const contentHtml = `
+                    <div class="${isSelf ? 'order-1 text-right' : ''}">
+                        <div class="flex items-baseline gap-2 ${isSelf ? 'justify-end' : ''}">
+                            <span class="font-semibold text-sm ${isSelf ? 'text-indigo-900' : 'text-gray-900'}">${sender}</span>
+                            <span class="text-[10px] text-gray-400">${time}</span>
+                        </div>
+                        <div class="mt-1 p-3 rounded-lg text-sm max-w-xl text-left inline-block ${bubbleStyle}">
+                            ${text}
+                        </div>
+                    </div>
+                `;
+
+                messageWrapper.innerHTML = avatarHtml + contentHtml;
+                chatMessages.appendChild(messageWrapper);
+                
+                // Auto-scroll al último mensaje
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+
+            // Manejo del evento de envío del formulario
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const messageText = messageInput.value.trim();
+                if (!messageText) return;
+
+                // 1. Mostrar el mensaje del usuario de manera local (UI)
+                appendMessage('Wilson Egas', messageText, true);
+                
+                // Limpiar el input
+                messageInput.value = '';
+
+                // 2. Simulación de respuesta automatizada/procesamiento del taller
+                // Aquí es donde conectarías tu fetch() o WebSocket hacia tu backend de .NET / FastAPI
+                setTimeout(() => {
+                    simulateResponse(messageText);
+                }, 1000);
+            });
+
+            // Función simuladora de backend para el taller de buenas prácticas
+            const simulateResponse = (userMsg) => {
+                let reply = "Mensaje recibido y procesado correctamente bajo la arquitectura del taller.";
+                
+                if (userMsg.toLowerCase().includes('hola')) {
+                    reply = "¡Hola! ¿En qué puedo ayudarte con las pruebas de código hoy?";
+                } else if (userMsg.toLowerCase().includes('arquitectura') || userMsg.toLowerCase().includes('patrón')) {
+                    reply = "Recuerda que estamos aplicando desacoplamiento de responsabilidades e inversión de dependencias en este ejercicio.";
+                }
+
+                appendMessage('Sistema Eco', reply, false);
+            };
+        });
+    </script>
+</body>
+</html>
