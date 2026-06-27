@@ -1,1 +1,6 @@
 # BestPracticesWorkshop
+Para cumplir con el equipo de QA y Base de Datos, se debe desacoplar el sistema implementando un patrón repositorio en memoria que permita probar las funciones de agregar vehículos (Mustang y Explorer) sin depender de un esquema físico de base de datos que aún no está listo.
+
+Por exigencia del Arquitecto de Software y del equipo de negocio, se debe aplicar el patrón Factory Method para permitir la introducción escalable de nuevos modelos, implementando específicamente la creación de un nuevo vehículo Ford Escape de color Red. Además, se debe estructurar una solución para mitigar el impacto del siguiente sprint, inyectando de forma automatizada el año actual y un contenedor de 20 propiedades por defecto que evite romper o alterar de forma rígida el núcleo de la entidad principal.
+
+Finalmente, el taller se entrega de forma individual mediante dos componentes obligatorios. El primero es un documento técnico explicativo que identifique las limitaciones del escenario original, justifique los patrones elegidos y contenga el diagrama de diseño UML de la solución propuesta. El segundo es el componente práctico, donde deberás clonar el repositorio base de Git, implementar el código final con los patrones aplicados y debidamente comentado, y subir la evidencia local en un video junto al enlace de tu repositorio personal.
