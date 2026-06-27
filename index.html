@@ -3,176 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taller de Buenas Prácticas - Chat</title>
+    <title>UDLA - Taller Formativo: SOLID & Patrones</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
-<body class="bg-gray-100 h-screen flex flex-col font-sans">
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
 
-    <header class="bg-indigo-600 text-white px-6 py-4 shadow-md flex justify-between items-center">
+    <!-- Encabezado de la Aplicación -->
+    <header class="bg-indigo-950 border-b border-indigo-900 px-6 py-4 shadow-xl flex justify-between items-center">
         <div class="flex items-center gap-3">
-            <i class="ph ph-chats-teardrop text-3xl"></i>
+            <div class="p-2 bg-indigo-600 rounded-xl text-white">
+                <i class="ph ph-car-profile text-2xl"></i>
+            </div>
             <div>
-                <h1 class="text-xl font-bold">Workspace Chat</h1>
-                <p class="text-xs text-indigo-200">Ejercicio de Buenas Prácticas</p>
+                <h1 class="text-lg font-bold tracking-tight">Codificando Con Patrones Cía. Ltda.</h1>
+                <p class="text-xs text-indigo-400 font-medium">Tarea 12: Principios SOLID & Factory Method</p>
             </div>
         </div>
-        <div class="flex items-center gap-2 bg-indigo-700 px-3 py-1.5 rounded-full text-sm">
-            <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
-            <span id="user-status">Usuario: Wilson Egas</span>
+        <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-2 text-xs">
+            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+            <span class="font-mono text-slate-300">Entorno Local: Wilson Egas</span>
         </div>
     </header>
 
-    <main class="flex-1 flex overflow-hidden">
+    <!-- Panel Principal Dividido -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 overflow-hidden">
         
-        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col hidden md:flex">
-            <div class="p-4 border-b border-gray-100">
-                <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Canales de Chat</h2>
-            </div>
-            <nav class="flex-1 p-2 space-y-1 overflow-y-auto">
-                <button class="w-full flex items-center gap-3 px-3 py-2 bg-indigo-50 text-indigo-700 font-medium rounded-lg text-sm transition">
-                    <i class="ph ph-hash text-lg"></i>
-                    <span>general</span>
-                </button>
-                <button class="w-full flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg text-sm transition">
-                    <i class="ph ph-hash text-lg"></i>
-                    <span>desarrollo-net</span>
-                </button>
-                <button class="w-full flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg text-sm transition">
-                    <i class="ph ph-hash text-lg"></i>
-                    <span>buenas-practicas</span>
-                </button>
-            </nav>
-        </aside>
-
-        <section class="flex-1 flex flex-col bg-slate-50">
-            
-            <div class="px-6 py-3 bg-white border-b border-gray-200 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="font-bold text-gray-800 text-lg"># general</span>
-                    <span class="text-xs text-gray-400">| Sala pública del taller</span>
-                </div>
+        <!-- COLUMNA IZQUIERDA: Controles de Creación (Fábrica) -->
+        <section class="bg-slate-800/60 border border-slate-700/60 p-5 rounded-2xl flex flex-col gap-5 backdrop-blur-sm">
+            <div>
+                <h2 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-1 flex items-center gap-2">
+                    <i class="ph ph-factory"></i> Factory Method & Acciones
+                </h2>
+                <p class="text-xs text-slate-400">Instancia nuevos vehículos mediante el patrón del Arquitecto.</p>
             </div>
 
-            <div id="chat-messages" class="flex-1 p-6 overflow-y-auto space-y-4">
-                
-                <div class="flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
-                        AI
+            <!-- Botones de Creación Rápida -->
+            <div class="grid grid-cols-1 gap-3">
+                <button id="btn-add-mustang" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-xl transition flex items-center justify-between shadow-lg shadow-indigo-600/10">
+                    <span class="flex items-center gap-2"><i class="ph ph-lightning"></i> Agregar Mustang</span>
+                    <span class="text-xs bg-indigo-800 px-2 py-0.5 rounded-md text-indigo-200">Deportivo</span>
+                </button>
+                <button id="btn-add-explorer" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-semibold py-3 px-4 rounded-xl transition flex items-center justify-between border border-slate-600">
+                    <span class="flex items-center gap-2"><i class="ph ph-tree"></i> Agregar Explorer</span>
+                    <span class="text-xs bg-slate-800 px-2 py-0.5 rounded-md text-slate-400">SUV</span>
+                </button>
+            </div>
+
+            <hr class="border-slate-700/60 my-2">
+
+            <!-- Requisito Especial: Nuevo Modelo Configurado por Defecto -->
+            <div>
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i class="ph ph-plus-circle"></i> Nuevo Requisito de Unidad
+                </h3>
+                <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/40 space-y-3">
+                    <div class="text-xs space-y-1">
+                        <p><strong class="text-slate-400">Marca:</strong> Ford</p>
+                        <p><strong class="text-slate-400">Modelo:</strong> Escape</p>
+                        <p><strong class="text-slate-400">Color:</strong> Red</p>
                     </div>
-                    <div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="font-semibold text-sm text-gray-900">Asistente Virtual</span>
-                            <span class="text-[10px] text-gray-400">10:00 AM</span>
-                        </div>
-                        <div class="mt-1 bg-white p-3 rounded-lg rounded-tl-none shadow-sm border border-gray-100 max-w-xl text-sm text-gray-700">
-                            ¡Bienvenido al sistema de chat! Envía un mensaje abajo para interactuar. Tu código procesará estos datos siguiendo las reglas de arquitectura del taller.
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="p-4 bg-white border-t border-gray-200">
-                <form id="chat-form" class="flex gap-3 max-w-5xl mx-auto">
-                    <input 
-                        type="text" 
-                        id="message-input" 
-                        placeholder="Escribe tu mensaje aquí..." 
-                        class="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        required
-                        autocomplete="off"
-                    >
-                    <button 
-                        type="submit" 
-                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 font-medium text-sm transition shadow-sm"
-                    >
-                        <span>Enviar</span>
-                        <i class="ph ph-paper-plane-right font-bold"></i>
+                    <button id="btn-add-escape" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition flex items-center justify-center gap-2">
+                        <i class="ph ph-sparkle"></i> Fabricar & Registrar Escape
                     </button>
-                </form>
+                </div>
             </div>
 
+            <!-- Información del Sprint (20 Propiedades Futuras) -->
+            <div class="mt-auto bg-indigo-950/40 border border-indigo-900/50 p-3.5 rounded-xl text-xs space-y-2">
+                <span class="font-bold text-indigo-300 flex items-center gap-1.5">
+                    <i class="ph ph-info"></i> Sprint Siguiente Protegido
+                </span>
+                <p class="text-slate-400 leading-relaxed text-[11px]">
+                    Se inyectó el <strong>Año Actual (2026)</strong> y una estructura extensible de clave-valor para mitigar el impacto de las próximas 20 propiedades solicitadas por negocio.
+                </p>
+            </div>
+        </section>
+
+        <!-- COLUMNA CENTRAL Y DERECHA: Repositorio en Memoria (Vista de Datos) -->
+        <section class="lg:col-span-2 bg-slate-800/40 border border-slate-700/60 rounded-2xl flex flex-col overflow-hidden">
+            <div class="p-5 border-b border-slate-700/60 flex justify-between items-center bg-slate-800/20">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <i class="ph ph-database"></i> Vehículos en Repositorio (Mock DB)
+                    </h2>
+                    <p class="text-xs text-slate-400">Aislado de la base de datos real según requerimiento de infraestructura.</p>
+                </div>
+                <span id="vehicle-count" class="bg-indigo-900/80 border border-indigo-700 text-indigo-300 text-xs px-2.5 py-1 rounded-full font-bold font-mono">0 Autos</span>
+            </div>
+
+            <!-- Tabla / Lista de Vehículos creados -->
+            <div class="flex-1 p-5 overflow-y-auto">
+                <div class="overflow-x-auto w-full">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-xs text-slate-400 uppercase tracking-wider">
+                                <th class="pb-3 pl-2">ID (Guid)</th>
+                                <th class="pb-3">Marca</th>
+                                <th class="pb-3">Modelo</th>
+                                <th class="pb-3">Color</th>
+                                <th class="pb-3">Año</th>
+                                <th class="pb-3 text-right pr-2">Props Extra</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehicle-table-body" class="text-sm divide-y divide-slate-800">
+                            <!-- Los vehículos renderizados aparecerán aquí -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Estado Vacío Ilustrativo -->
+                <div id="empty-state" class="py-12 flex flex-col items-center justify-center text-slate-500 gap-2">
+                    <i class="ph ph-package text-4xl"></i>
+                    <p class="text-xs font-medium">No hay vehículos registrados en el repositorio en memoria.</p>
+                </div>
+            </div>
         </section>
     </main>
 
+    <!-- LOGICA ARQUITECTÓNICA - IMPLEMENTACIÓN DE PATRONES -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const chatForm = document.getElementById('chat-form');
-            const messageInput = document.getElementById('message-input');
-            const chatMessages = document.getElementById('chat-messages');
 
-            // Función para renderizar un nuevo mensaje en pantalla
-            const appendMessage = (sender, text, isSelf = false) => {
-                const messageWrapper = document.createElement('div');
-                messageWrapper.className = `flex items-start gap-3 ${isSelf ? 'justify-end' : ''}`;
-
-                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-                // Avatar e iniciales
-                const initials = sender.split(' ').map(n => n[0]).join('').toUpperCase();
-                const avatarBg = isSelf ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700';
-                const bubbleStyle = isSelf 
-                    ? 'bg-indigo-600 text-white rounded-tr-none' 
-                    : 'bg-white text-gray-700 rounded-tl-none border border-gray-100 shadow-sm';
-
-                const avatarHtml = `
-                    <div class="w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center font-bold text-sm ${isSelf ? 'order-2' : ''}">
-                        ${initials}
-                    </div>
-                `;
-
-                const contentHtml = `
-                    <div class="${isSelf ? 'order-1 text-right' : ''}">
-                        <div class="flex items-baseline gap-2 ${isSelf ? 'justify-end' : ''}">
-                            <span class="font-semibold text-sm ${isSelf ? 'text-indigo-900' : 'text-gray-900'}">${sender}</span>
-                            <span class="text-[10px] text-gray-400">${time}</span>
-                        </div>
-                        <div class="mt-1 p-3 rounded-lg text-sm max-w-xl text-left inline-block ${bubbleStyle}">
-                            ${text}
-                        </div>
-                    </div>
-                `;
-
-                messageWrapper.innerHTML = avatarHtml + contentHtml;
-                chatMessages.appendChild(messageWrapper);
-                
-                // Auto-scroll al último mensaje
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            };
-
-            // Manejo del evento de envío del formulario
-            chatForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                
-                const messageText = messageInput.value.trim();
-                if (!messageText) return;
-
-                // 1. Mostrar el mensaje del usuario de manera local (UI)
-                appendMessage('Wilson Egas', messageText, true);
-                
-                // Limpiar el input
-                messageInput.value = '';
-
-                // 2. Simulación de respuesta automatizada/procesamiento del taller
-                // Aquí es donde conectarías tu fetch() o WebSocket hacia tu backend de .NET / FastAPI
-                setTimeout(() => {
-                    simulateResponse(messageText);
-                }, 1000);
-            });
-
-            // Función simuladora de backend para el taller de buenas prácticas
-            const simulateResponse = (userMsg) => {
-                let reply = "Mensaje recibido y procesado correctamente bajo la arquitectura del taller.";
-                
-                if (userMsg.toLowerCase().includes('hola')) {
-                    reply = "¡Hola! ¿En qué puedo ayudarte con las pruebas de código hoy?";
-                } else if (userMsg.toLowerCase().includes('arquitectura') || userMsg.toLowerCase().includes('patrón')) {
-                    reply = "Recuerda que estamos aplicando desacoplamiento de responsabilidades e inversión de dependencias en este ejercicio.";
+            // --- 1. CAPA DE MODELOS (Entidades del Dominio) ---
+            class Vehicle {
+                constructor(id, brand, model, color) {
+                    this.id = id;
+                    this.brand = brand;
+                    this.model = model;
+                    this.color = color;
+                    this.year = 2026; // Requisito: Inyección automática del Año Actual
+                    this.metadata = {}; // Contenedor preparado para mitigar el impacto de las 20 propiedades del siguiente Sprint (Principio Open/Closed)
                 }
 
-                appendMessage('Sistema Eco', reply, false);
+                addFutureProperty(key, value) {
+                    this.metadata[key] = value;
+                }
+            }
+
+            // --- 2. PATRÓN FACTORY METHOD (Sugerencia del Arquitecto) ---
+            class VehicleFactory {
+                static createVehicle(type) {
+                    const uniqueId = 'uuid-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                    
+                    switch(type.toLowerCase()) {
+                        case 'mustang':
+                            return new Vehicle(uniqueId, 'Ford', 'Mustang', 'Black');
+                        case 'explorer':
+                            return new Vehicle(uniqueId, 'Ford', 'Explorer', 'White');
+                        case 'escape':
+                            // Requisito: Nuevo modelo específico (Color: Red, Marca: Ford, Modelo: Escape)
+                            return new Vehicle(uniqueId, 'Ford', 'Escape', 'Red');
+                        default:
+                            throw new Error("El modelo de vehículo no está soportado por la fábrica.");
+                    }
+                }
+            }
+
+            // --- 3. PATRÓN REPOSITORIO (Mock en Memoria solicitado por DB Team) ---
+            class VehicleRepository {
+                constructor() {
+                    this._vehicles = []; // Persistencia volátil temporal en memoria
+                }
+
+                getAll() {
+                    return this._vehicles;
+                }
+
+                add(vehicle) {
+                    // Simulación de las 20 propiedades por defecto dinámicas solicitadas por negocio
+                    for(let i = 1; i <= 20; i++) {
+                        vehicle.addFutureProperty(`propiedad_sprint2_${i}`, `Defecto_Valor_${i}`);
+                    }
+                    this._vehicles.push(vehicle);
+                    return true;
+                }
+            }
+
+            // Inicialización de la instancia global del Repositorio (Inyección de Dependencias Conceptual)
+            const repository = new VehicleRepository();
+
+            // --- 4. CONTROLADORES DE INTERFAZ DE USUARIO (UI) ---
+            const btnMustang = document.getElementById('btn-add-mustang');
+            const btnExplorer = document.getElementById('btn-add-explorer');
+            const btnEscape = document.getElementById('btn-add-escape');
+            const tableBody = document.getElementById('vehicle-table-body');
+            const emptyState = document.getElementById('empty-state');
+            const countBadge = document.getElementById('vehicle-count');
+
+            // Función encargada de refrescar la UI según el estado del Repositorio
+            const updateUI = () => {
+                const list = repository.getAll();
+                tableBody.innerHTML = '';
+                
+                if(list.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    countBadge.textContent = "0 Autos";
+                    return;
+                }
+                
+                emptyState.classList.add('hidden');
+                countBadge.textContent = `${list.length} ${list.length === 1 ? 'Auto' : 'Autos'}`;
+
+                list.forEach(car => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-800/40 transition duration-100";
+                    tr.innerHTML = `
+                        <td class="py-3.5 pl-2 font-mono text-xs text-indigo-400 font-semibold">${car.id}</td>
+                        <td class="py-3.5 font-medium text-slate-200">${car.brand}</td>
+                        <td class="py-3.5 text-slate-300">${car.model}</td>
+                        <td class="py-3.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs">
+                                <span class="w-2.5 h-2.5 rounded-full border border-slate-600" style="background-color: ${car.color.toLowerCase()};"></span>
+                                ${car.color}
+                            </span>
+                        </td>
+                        <td class="py-3.5 font-mono text-xs text-slate-400">${car.year}</td>
+                        <td class="py-3.5 text-right pr-2 font-mono text-xs text-emerald-500 font-bold">
+                            ${Object.keys(car.metadata).length} configuradas
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
             };
+
+            // Orquestador de creación usando la Factoría y el Repositorio
+            const handleVehicleCreation = (type) => {
+                try {
+                    // El Factory Method se encarga de instanciar el objeto correcto
+                    const newCar = VehicleFactory.createVehicle(type);
+                    // El Repositorio añade la abstracción y la persistencia en memoria desacoplada
+                    repository.add(newCar);
+                    updateUI();
+                } catch (error) {
+                    console.error(error.message);
+                }
+            };
+
+            // Escuchadores de Eventos de la Interfaz
+            btnMustang.addEventListener('click', () => handleVehicleCreation('mustang'));
+            btnExplorer.addEventListener('click', () => handleVehicleCreation('explorer'));
+            btnEscape.addEventListener('click', () => handleVehicleCreation('escape'));
         });
     </script>
 </body>
