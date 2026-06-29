@@ -1,6 +1,22 @@
 # BestPracticesWorkshop
-Para cumplir con el equipo de QA y Base de Datos, se debe desacoplar el sistema implementando un patrón repositorio en memoria que permita probar las funciones de agregar vehículos (Mustang y Explorer) sin depender de un esquema físico de base de datos que aún no está listo.
+# Core MVC - Best Practices Workshop 🚀
 
-Por exigencia del Arquitecto de Software y del equipo de negocio, se debe aplicar el patrón Factory Method para permitir la introducción escalable de nuevos modelos, implementando específicamente la creación de un nuevo vehículo Ford Escape de color Red. Además, se debe estructurar una solución para mitigar el impacto del siguiente sprint, inyectando de forma automatizada el año actual y un contenedor de 20 propiedades por defecto que evite romper o alterar de forma rígida el núcleo de la entidad principal.
+Este repositorio contiene la resolución del taller práctico de arquitectura y refactorización sobre un sistema Core MVC, aplicando patrones de diseño orientados a objetos y principios de ingeniería de software corporativa (SOLID).
 
-Finalmente, el taller se entrega de forma individual mediante dos componentes obligatorios. El primero es un documento técnico explicativo que identifique las limitaciones del escenario original, justifique los patrones elegidos y contenga el diagrama de diseño UML de la solución propuesta. El segundo es el componente práctico, donde deberás clonar el repositorio base de Git, implementar el código final con los patrones aplicados y debidamente comentado, y subir la evidencia local en un video junto al enlace de tu repositorio personal.
+## 🛠️ Tecnologías e Infraestructura
+* **Entorno de Simulación:** HTML5 / JavaScript Avanzado (POO) homologado a lógica C# (.NET Core).
+* **Diseño UI/UX:** Tailwind CSS & Phosphor Icons.
+* **Paradigma:** Programación Orientada a Objetos (POO).
+
+## 📊 Arquitectura del Sistema
+El proyecto ha sido desacoplado de un monolito rígido hacia una arquitectura limpia y distribuida en capas lógicas:
+
+1. **Capa Core (Entidades):** Clases puras de negocio que encapsulan las propiedades nativas y los metadatos inyectados.
+2. **Capa Factory (`Factory Method`):** Centraliza el flujo creacional de nuevos componentes evitando el uso destructivo de la palabra clave `new` en el código cliente.
+3. **Capa de Persistencia (`Repository`):** Aísla la base de datos mediante contratos de interfaz estricta, implementando almacenamiento volátil en memoria para pruebas de aseguramiento de calidad (QA).
+
+## 💎 Slogan del Proyecto
+> "Calidad certificada, tu puerta al éxito"
+
+## 👤 Autor
+* **Wilson Egas** - Estudiante de Ingeniería de Software e IT.
