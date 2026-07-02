@@ -74,7 +74,7 @@
                         </button>
                     </div>
 
-                    <div class="mt-4 bg-slate-950/80 p-4 rounded-xl border border-slate-850 space-y-2">
+                    <div class="mt-2 bg-slate-950/80 p-4 rounded-xl border border-slate-850 space-y-2">
                         <span class="text-xs font-bold text-indigo-400 flex items-center gap-1.5">
                             <i class="ph ph-sliders"></i> Estado de Configuración Inyectada
                         </span>
@@ -82,6 +82,16 @@
                             <p>• Año Inyectado: <span id="lbl-year-status" class="text-emerald-400 font-bold">2026</span></p>
                             <p>• Propiedades Dinámicas: <span id="lbl-props-count" class="text-emerald-400 font-bold">20</span></p>
                             <p>• Estado Base Datos: <span class="text-amber-400 font-bold">Mock Memoria (Desacoplado)</span></p>
+                        </div>
+                    </div>
+
+                    <!-- NUEVO: Panel de Eventos del Sistema para mayor dinamismo -->
+                    <div class="bg-slate-950/40 border border-slate-850 rounded-xl p-3 flex flex-col flex-1 min-h-[150px]">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                            <i class="ph ph-terminal-window"></i> Registro de Operaciones (Logs)
+                        </span>
+                        <div id="log-container" class="text-[10px] font-mono text-slate-500 space-y-1 overflow-y-auto max-h-[140px] pr-1">
+                            <p class="text-indigo-400">> Sistema inicializado correctamente.</p>
                         </div>
                     </div>
                 </div>
@@ -92,25 +102,25 @@
                             <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
                                 <i class="ph ph-database"></i> Repositorio Temporal (`IVehicleRepository`)
                             </h2>
-                            <p class="text-xs text-indigo-400">💡 Tip: Haz clic en cualquier fila o en el botón verde para ver la info inyectada.</p>
+                            <p class="text-xs text-indigo-400">💡 Tip: Haz clic en el botón verde de cualquier fila para inspeccionar metadatos estructurados.</p>
                         </div>
                         <span id="vehicle-count" class="bg-indigo-950 border border-indigo-800 text-indigo-400 text-xs px-2.5 py-1 rounded-full font-bold font-mono">0 Autos</span>
                     </div>
 
-                    <div class="p-5 overflow-x-auto">
+                    <div class="p-5 overflow-x-auto flex-1">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-slate-800 text-xs text-slate-400 uppercase tracking-wider">
-                                    <th class="pb-3 pl-2">ID Único</th>
+                                    <th class="pb-3 pl-2">Placa</th>
                                     <th class="pb-3">Marca</th>
                                     <th class="pb-3">Modelo</th>
                                     <th class="pb-3">Color</th>
                                     <th class="pb-3">Año Actual</th>
-                                    <th class="pb-3 text-right pr-2">Acción / Inspección</th>
+                                    <th class="pb-3 text-right pr-2">Acciones de Inspección</th>
                                 </tr>
                             </thead>
                             <tbody id="vehicle-table-body" class="text-sm divide-y divide-slate-900">
-                                </tbody>
+                            </tbody>
                         </table>
                         <div id="empty-state" class="py-16 flex flex-col items-center justify-center text-slate-600 gap-2">
                             <i class="ph ph-package text-4xl"></i>
@@ -158,6 +168,7 @@
         </div>
     </main>
 
+    <!-- MODAL: Inspector de Objetos Actualizado -->
     <div id="vehicle-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 animate-fade-in">
         <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
             <div class="bg-slate-850 px-6 py-4 border-b border-slate-800 flex justify-between items-center">
@@ -166,18 +177,30 @@
                 </div>
                 <button id="btn-close-modal" class="text-slate-400 hover:text-white transition"><i class="ph ph-x text-xl"></i></button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-4">
+            <div class="p-6 overflow-y-auto space-y-5">
+                
+                <!-- NUEVO: Representación Física de la Placa Vehicular -->
+                <div class="flex flex-col items-center justify-center bg-slate-950 p-4 rounded-xl border border-slate-850 gap-3">
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Identificación Oficial Inyectada</span>
+                    <div class="bg-amber-400 text-slate-950 font-bold border-4 border-slate-900 rounded-md px-6 py-2 shadow-inner text-center font-mono relative min-w-[180px]">
+                        <div class="text-[8px] tracking-widest text-slate-700 font-sans uppercase -mt-1 font-extrabold">Ecuador</div>
+                        <div id="modal-plate-badge" class="text-2xl tracking-wider font-black leading-tight">ABC-0000</div>
+                        <div class="w-2 h-2 rounded-full bg-slate-900 absolute top-1/2 left-1.5 -translate-y-1/2"></div>
+                        <div class="w-2 h-2 rounded-full bg-slate-900 absolute top-1/2 right-1.5 -translate-y-1/2"></div>
+                    </div>
+                </div>
+
                 <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-2 text-xs">
-                    <p><strong class="text-indigo-400">GUID / ID:</strong> <span id="modal-id" class="font-mono text-slate-200"></span></p>
+                    <p><strong class="text-indigo-400">GUID Interno:</strong> <span id="modal-id" class="font-mono text-slate-200"></span></p>
                     <p><strong class="text-slate-400">Marca:</strong> <span id="modal-brand"></span></p>
                     <p><strong class="text-slate-400">Modelo:</strong> <span id="modal-model"></span></p>
-                    <p><strong class="text-slate-400">Color:</strong> <span id="modal-color"></span></p>
+                    <p><strong class="text-slate-400">Color original:</strong> <span id="modal-color"></span></p>
                     <p><strong class="text-slate-400">Año de Fabricación:</strong> <span id="modal-year" class="font-mono"></span></p>
                 </div>
                 <div>
                     <h3 id="modal-props-title" class="text-xs font-bold text-emerald-400 mb-2 uppercase tracking-wider"></h3>
                     <div id="modal-props-list" class="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1 font-mono text-[11px] text-slate-400">
-                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -188,9 +211,9 @@
             let appConfig = {
                 currentYear: 2026,
                 modelsSpec: {
-                    mustang: { brand: "Ford", model: "Mustang", color: "Black" },
-                    explorer: { brand: "Ford", model: "Explorer", color: "White" },
-                    escape: { brand: "Ford", model: "Escape", color: "Red" }
+                    mustang: { brand: "Ford", model: "Mustang", color: "Black", colorHex: "#000000" },
+                    explorer: { brand: "Ford", model: "Explorer", color: "White", colorHex: "#ffffff" },
+                    escape: { brand: "Ford", model: "Escape", color: "Red", colorHex: "#e11d48" }
                 },
                 futurePropertiesCount: 20
             };
@@ -205,10 +228,12 @@
             const vehicleCountBadge = document.getElementById('vehicle-count');
             const lblYearStatus = document.getElementById('lbl-year-status');
             const lblPropsCount = document.getElementById('lbl-props-count');
+            const logContainer = document.getElementById('log-container');
 
             // Elementos Modal
             const modal = document.getElementById('vehicle-modal');
             const modalId = document.getElementById('modal-id');
+            const modalPlateBadge = document.getElementById('modal-plate-badge');
             const modalBrand = document.getElementById('modal-brand');
             const modalModel = document.getElementById('modal-model');
             const modalColor = document.getElementById('modal-color');
@@ -216,8 +241,30 @@
             const modalPropsTitle = document.getElementById('modal-props-title');
             const modalPropsList = document.getElementById('modal-props-list');
 
+            // NUEVO: Función Auxiliar para añadir Logs Dinámicos al sistema
+            const addSystemLog = (message, colorClass = "text-slate-400") => {
+                const p = document.createElement('p');
+                const time = new Date().toLocaleTimeString();
+                p.className = colorClass;
+                p.innerHTML = `<span class="text-slate-600">[${time}]</span> > ${message}`;
+                logContainer.appendChild(p);
+                logContainer.scrollTop = logContainer.scrollHeight;
+            };
+
+            // NUEVO: Generador dinámico de Placas de Ecuador (Ej: PBA-4821)
+            const generateEcuadorianPlate = () => {
+                const lettersPool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                let plateLetters = "";
+                for (let i = 0; i < 3; i++) {
+                    plateLetters += lettersPool.charAt(Math.floor(Math.random() * lettersPool.length));
+                }
+                const plateNumbers = Math.floor(1000 + Math.random() * 9000);
+                return `${plateLetters}-${plateNumbers}`;
+            };
+
             const openModal = (car) => {
                 modalId.textContent = car.id;
+                modalPlateBadge.textContent = car.plate;
                 modalBrand.textContent = car.brand;
                 modalModel.textContent = car.model;
                 modalColor.textContent = car.color;
@@ -235,9 +282,21 @@
                 });
                 
                 modal.classList.remove('hidden');
+                addSystemLog(`Inspeccionando vehículo con placa: ${car.plate}`, "text-indigo-400");
             };
 
             document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+
+            // NUEVO: Función para eliminar un registro del Repositorio
+            window.deleteVehicle = (id, event) => {
+                event.stopPropagation(); // Evita abrir el modal al hacer click en borrar
+                const index = memoryVehicles.findIndex(v => v.id === id);
+                if (index !== -1) {
+                    const removed = memoryVehicles.splice(index, 1)[0];
+                    addSystemLog(`Vehículo removido del Repositorio. Placa: ${removed.plate}`, "text-rose-400");
+                    renderRepositoryTable();
+                }
+            };
 
             const renderRepositoryTable = () => {
                 tableBody.innerHTML = '';
@@ -251,34 +310,50 @@
 
                 memoryVehicles.forEach(car => {
                     const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-900/60 border-b border-slate-900 transition-colors cursor-pointer group";
+                    tr.className = "hover:bg-slate-900/60 border-b border-slate-900 transition-colors cursor-pointer group animate-fade-in";
+                    
+                    // Modificación: Fila adaptada con indicador de color y placa estructurada
                     tr.innerHTML = `
-                        <td class="py-3.5 pl-2 font-mono text-xs text-indigo-400 font-semibold">${car.id}</td>
+                        <td class="py-3.5 pl-2 font-mono text-xs text-amber-400 font-bold tracking-wider">${car.plate}</td>
                         <td class="py-3.5 font-medium text-slate-200">${car.brand}</td>
                         <td class="py-3.5 text-slate-300">${car.model}</td>
-                        <td class="py-3.5 text-slate-400">${car.color}</td>
+                        <td class="py-3.5 text-slate-400 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full border border-slate-700 inline-block" style="background-color: ${car.colorHex}"></span>
+                            ${car.color}
+                        </td>
                         <td class="py-3.5 font-mono text-xs text-slate-400">${car.year}</td>
-                        <td class="py-3.5 text-right pr-2">
-                            <button class="bg-emerald-950 hover:bg-emerald-900 text-emerald-400 border border-emerald-800 font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all group-hover:scale-105">
-                                <i class="ph ph-eye inline-block align-middle mr-1"></i> ${Object.keys(car.metadata).length} info
+                        <td class="py-3.5 text-right pr-2 space-x-2">
+                            <button onclick="openModalFromRow('${car.id}')" class="bg-emerald-950 hover:bg-emerald-900 text-emerald-400 border border-emerald-800 font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all group-hover:scale-105 inline-flex items-center gap-1">
+                                <i class="ph ph-eye text-sm"></i> Inspeccionar (${Object.keys(car.metadata).length})
+                            </button>
+                            <button onclick="deleteVehicle('${car.id}', event)" class="bg-rose-950/40 hover:bg-rose-900 text-rose-400 border border-rose-900 font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1">
+                                <i class="ph ph-trash text-sm"></i> Dar de Baja
                             </button>
                         </td>
                     `;
-                    // Al dar clic a la fila se abre la información completa
                     tr.addEventListener('click', () => openModal(car));
                     tableBody.appendChild(tr);
                 });
+            };
+
+            // Evento global auxiliar para que funcione con el scope local
+            window.openModalFromRow = (id) => {
+                const car = memoryVehicles.find(v => v.id === id);
+                if (car) openModal(car);
             };
 
             const createVehicleFromFactory = (modelKey) => {
                 const spec = appConfig.modelsSpec[modelKey];
                 if (!spec) return;
 
+                // Modificación: Agregada propiedad dynamic de placa y color inyectado desde la config
                 const newVehicle = {
                     id: 'GUID-' + Math.random().toString(36).substr(2, 7).toUpperCase(),
+                    plate: generateEcuadorianPlate(),
                     brand: spec.brand,
                     model: spec.model,
                     color: spec.color,
+                    colorHex: spec.colorHex || '#475569',
                     year: appConfig.currentYear,
                     metadata: {}
                 };
@@ -289,6 +364,7 @@
                 }
 
                 memoryVehicles.push(newVehicle);
+                addSystemLog(`Fábrica instanció ${newVehicle.brand} ${newVehicle.model} [Placa: ${newVehicle.plate}]`, "text-emerald-400");
                 renderRepositoryTable();
             };
 
@@ -305,7 +381,11 @@
                     const toast = document.getElementById('editor-toast');
                     toast.classList.remove('hidden');
                     setTimeout(() => toast.classList.add('hidden'), 2000);
-                } catch (e) { alert("Error sintáctico en el JSON."); }
+                    addSystemLog(`Parámetros del JSON actualizados globalmente.`, "text-amber-400");
+                } catch (e) { 
+                    alert("Error sintáctico en el JSON."); 
+                    addSystemLog(`Fallo al compilar JSON estructurado.`, "text-rose-500");
+                }
             });
 
             // TABS
