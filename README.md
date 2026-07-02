@@ -1,22 +1,46 @@
-# BestPracticesWorkshop
-# Core MVC - Best Practices Workshop 🚀
+# 🚀 BestPracticesWorkshop: Core MVC
 
-Este repositorio contiene la resolución del taller práctico de arquitectura y refactorización sobre un sistema Core MVC, aplicando patrones de diseño orientados a objetos y principios de ingeniería de software corporativa (SOLID).
+> **Architectural Refactoring & SOLID Simulation:** Repositorio académico dedicado a la resolución del taller práctico de optimización arquitectónica sobre un sistema Core MVC. El proyecto ilustra la transición de un código monolítico acoplado hacia un ecosistema desacoplado mediante patrones de diseño GOF y diseño guiado por el dominio (DDD).
 
-## 🛠️ Tecnologías e Infraestructura
-* **Entorno de Simulación:** HTML5 / JavaScript Avanzado (POO) homologado a lógica C# (.NET Core).
-* **Diseño UI/UX:** Tailwind CSS & Phosphor Icons.
-* **Paradigma:** Programación Orientada a Objetos (POO).
+---
 
-## 📊 Arquitectura del Sistema
-El proyecto ha sido desacoplado de un monolito rígido hacia una arquitectura limpia y distribuida en capas lógicas:
+## 💎 Filosofía del Ecosistema
+> "Calidad certificada, tu puerta al éxito."
 
-1. **Capa Core (Entidades):** Clases puras de negocio que encapsulan las propiedades nativas y los metadatos inyectados.
-2. **Capa Factory (`Factory Method`):** Centraliza el flujo creacional de nuevos componentes evitando el uso destructivo de la palabra clave `new` en el código cliente.
-3. **Capa de Persistencia (`Repository`):** Aísla la base de datos mediante contratos de interfaz estricta, implementando almacenamiento volátil en memoria para pruebas de aseguramiento de calidad (QA).
+---
 
-## 💎 Slogan del Proyecto
-> "Calidad certificada, tu puerta al éxito"
+## 🏗️ Topología Arquitectónica del Sistema
 
-## 👤 Autor
-* **Wilson Egas** - Estudiante de Ingeniería de Software e IT.
+El núcleo de la aplicación ha sido meticulosamente segregado en capas lógicas independientes para garantizar la mantenibilidad y la testabilidad:
+
+*   **📦 Capa Core (Domain Entities):** Modelos de negocio puros e inmutables que encapsulan las reglas e identidades nativas, además de soportar metadatos dinámicos inyectados.
+*   **🏭 Capa Creacional (Factory Method Pattern):** Abstracción que centraliza el aprovisionamiento de instancias de vehículos, eliminando el acoplamiento rígido del operador `new` en los controladores de la aplicación.
+*   **💾 Capa de Persistencia (Repository Pattern):** Implementación de contratos mediante interfaces estrictas (`IVehicleRepository`). Utiliza un almacén volátil *In-Memory* desacoplando por completo la interfaz de usuario de las dependencias físicas de base de datos.
+
+---
+
+## ⚡ Principios de Ingeniería Aplicados
+
+*   **S.O.L.ID.:** Énfasis en el **Principio de Inversión de Dependencias (DIP)** mediante la inyección de abstracciones y el **Principio de Abierto/Cerrado (OCP)** al extender tipos de vehículos sin alterar el motor creacional.
+*   **Clean Code:** Estructuras asíncronas, modularización de scripts y alta cohesión de componentes.
+
+---
+
+## 🛠️ Stack Tecnológico Homologado
+
+| Componente | Framework / Herramienta | Rol Arquitectónico |
+| :--- | :--- | :--- |
+| **Simulación Core** | `JavaScript Avanzado (ES6+ / POO)` | Homologación funcional del comportamiento asíncrono y fuertemente tipado de **C# (.NET Core)**. |
+| **Interfaz UI/UX** | `Tailwind CSS & Phosphor Icons` | Dashboard reactivo de monitoreo de hilos de ejecución en tiempo real con modo oscuro dinámico. |
+| **Paradigma** | `Programación Orientada a Objetos` | Abstracción, Encapsulamiento, Polimorfismo y Herencia. |
+
+---
+
+## 👤 Autoría Corporativa
+
+*   **Wilson Egas** 
+    *   *Estudiante de Ingeniería de Software.*
+    *   Universidad de las Américas (UDLA).
+
+---
+*Diseño e ingeniería de software con estándares de rendimiento empresarial.*
