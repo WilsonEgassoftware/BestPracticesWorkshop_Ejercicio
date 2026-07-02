@@ -43,4 +43,4 @@ El núcleo de la aplicación ha sido meticulosamente segregado en capas lógicas
     *   Universidad de las Américas (UDLA).
 
 ---
-*Diseño e ingeniería de software con estándares de rendimiento empresarial.*
+
